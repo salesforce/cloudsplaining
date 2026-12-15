@@ -1,5 +1,4 @@
-# ruff: noqa: F401
-# pylint: disable=missing-module-docstring
+# ruff: file-ignore[unused-import]
 from cloudsplaining.command import (
     create_exclusions_file,
     create_multi_account_config_file,

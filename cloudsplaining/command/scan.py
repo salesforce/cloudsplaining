@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 import webbrowser
 from pathlib import Path
 from typing import Any, Literal, cast, overload
@@ -54,7 +53,7 @@ from cloudsplaining.shared.validation import check_authorization_details_schema
     "--output",
     required=False,
     type=click.Path(exists=True),
-    default=os.getcwd(),  # noqa: PTH109
+    default=str(Path.cwd()),
     help="Output directory.",
 )
 @click.option(
@@ -324,5 +323,5 @@ def get_authorization_files_in_directory(
 
 
 @click.pass_context
-def getSeverity(context: Context) -> str:  # noqa: N802
+def getSeverity(context: Context) -> str:  # ruff: ignore[non-lowercase-function-name]
     return cast("str", context.params["severity"])

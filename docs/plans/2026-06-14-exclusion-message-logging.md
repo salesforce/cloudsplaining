@@ -149,6 +149,7 @@ constructs scan objects as a library would otherwise keep printing forever):
 ```python
 from cloudsplaining.shared.exclusions import set_exclusion_output
 
+
 @click.group()
 @click.version_option(version=__version__)
 @click.pass_context

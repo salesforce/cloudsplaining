@@ -52,25 +52,16 @@ dev = [
     "prek>=0.6.1,<0.7.0",
     "pytest>=9.2.0,<10.0.0",
     "rust-just>=1.46.0,<2.0.0",
-    "ty>=0.0.35,<0.1.0",
     "types-boto3-lite[iam,s3,sts]>=1.43.0,<2.0.0",
     "types-pyyaml>=6.0.12,<7.0.0",
 ]
 
 docs = [
-    "atomicwrites>=1.4.0,<2.0.0",
-    "distlib>=0.4.0,<0.5.0",
-    "docutils>=0.22.0,<0.23.0",
-    "filelock>=3.28.0,<4.0.0",
     "mkdocs>=1.6.0,<2.0.0",
     "mkdocs-material>=9.7.0,<10.0.0",
-    "mkdocs-material-extensions>=1.3.0,<2.0.0",
     "mkdocstrings>=1.0.0,<2.0.0",
     "mkdocstrings-python>=2.0.0,<3.0.0",
-    "mkdocstrings-python-legacy>=0.2.0,<0.3.0",
-    "pygments>=2.19.0,<3.0.0",
     "pymdown-extensions>=10.21.3,<12.0.0",
-    "pytkdocs>=0.16.0,<0.17.0",
 ]
 
 [build-system]
@@ -79,6 +70,13 @@ build-backend = "uv_build"
 
 [tool.uv]
 required-version = ">=0.13.0"
+audit.ignore = [
+  # these CVEs belong to `soupsieve <=4.0.0` and used by `beautifulsoup4`.
+  # this version is only used when running on Python <3.11.5
+  "GHSA-7g44-g9rc-x53w",
+  "GHSA-6655-6qjp-jx7x",
+  "GHSA-mmhr-3c5m-f64f",
+]
 
 [tool.uv.build-backend]
 module-name = "cloudsplaining"

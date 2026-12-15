@@ -190,5 +190,5 @@ def scan_policy(
 
 
 @click.pass_context
-def getSeverity(context: Context) -> str:  # noqa: N802
+def getSeverity(context: Context) -> str:  # ruff: ignore[non-lowercase-function-name]
     return cast("str", context.params["severity"])
