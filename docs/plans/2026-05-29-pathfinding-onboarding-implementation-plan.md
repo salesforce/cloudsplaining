@@ -56,9 +56,7 @@ def test_allows_privilege_escalation_attach_role_policy_without_assume(self):
     # GH-580: iam:AttachRolePolicy on * is an escalation even without sts:AssumeRole
     test_policy = {
         "Version": "2012-10-17",
-        "Statement": [
-            {"Effect": "Allow", "Action": ["iam:AttachRolePolicy"], "Resource": "*"}
-        ],
+        "Statement": [{"Effect": "Allow", "Action": ["iam:AttachRolePolicy"], "Resource": "*"}],
     }
     policy_document = PolicyDocument(test_policy)
     self.assertListEqual(
@@ -194,19 +192,23 @@ from pathlib import Path
 
 SCAN = Path(__file__).resolve().parents[2] / "utils" / "safety_scan.py"
 
+
 def _run(tmp_path, content):
     f = tmp_path / "candidate.txt"
     f.write_text(content)
     return subprocess.run([sys.executable, str(SCAN), "--path", str(f)], capture_output=True, text=True)
+
 
 def test_detects_aws_access_key(tmp_path):
     r = _run(tmp_path, "key = AKIAIOSFODNN7EXAMPLE\n")
     assert r.returncode == 1
     assert "AKIA" in r.stdout or "access key" in r.stdout.lower()
 
+
 def test_detects_account_id(tmp_path):
     r = _run(tmp_path, "arn:aws:iam::123456789012:role/Admin\n")
     assert r.returncode == 1
+
 
 def test_clean_file_passes(tmp_path):
     r = _run(tmp_path, "nothing sensitive here\n")
@@ -231,6 +233,7 @@ Scans given paths (default: git-tracked + staged files) for AWS access keys,
 secret-key assignments, session tokens, and 12-digit account IDs. Exits 1 on
 any hit. Also asserts .live-scans/ and dogfood-output/ are gitignored.
 """
+
 from __future__ import annotations
 import argparse, re, subprocess, sys
 from pathlib import Path
@@ -243,12 +246,14 @@ PATTERNS = {
 }
 ALLOWLIST = {"123456789012", "123456789013", "123456789014", "111122223333"}  # docs/fixtures
 
+
 def tracked_and_staged() -> list[Path]:
     out = set()
     for cmd in (["git", "ls-files"], ["git", "diff", "--cached", "--name-only"]):
         res = subprocess.run(cmd, capture_output=True, text=True)
         out.update(p for p in res.stdout.splitlines() if p)
     return [Path(p) for p in sorted(out) if Path(p).is_file()]
+
 
 def scan_file(path: Path) -> list[str]:
     hits = []
@@ -264,6 +269,7 @@ def scan_file(path: Path) -> list[str]:
                 hits.append(f"{path}:{lineno}: {name}: {m.group()[:6]}…")
     return hits
 
+
 def check_gitignore() -> list[str]:
     problems = []
     ignore = Path(".gitignore").read_text() if Path(".gitignore").exists() else ""
@@ -271,6 +277,7 @@ def check_gitignore() -> list[str]:
         if required not in ignore:
             problems.append(f"MISSING from .gitignore: {required}")
     return problems
+
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -287,6 +294,7 @@ def main() -> int:
         return 1
     print("safety-scan: clean")
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

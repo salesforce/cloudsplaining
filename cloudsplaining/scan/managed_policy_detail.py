@@ -241,7 +241,7 @@ class ManagedPolicy:
 
         return get_account_from_arn(self.arn)
 
-    def getFindingLinks(self, findings: list[dict[str, Any]]) -> dict[Any, str]:  # noqa: N802
+    def getFindingLinks(self, findings: list[dict[str, Any]]) -> dict[Any, str]:  # ruff: ignore[non-lowercase-function-name]
         links = {}
         for finding in findings:
             method = finding["type"]
@@ -251,7 +251,7 @@ class ManagedPolicy:
         return links
 
     @property
-    def getAttached(self) -> dict[str, Any]:  # noqa: N802
+    def getAttached(self) -> dict[str, Any]:  # ruff: ignore[non-lowercase-function-name]
         attached: dict[str, Any] = {"roles": [], "groups": [], "users": []}
         for principal_type in ("roles", "groups", "users"):
             principals = self.iam_data[principal_type].keys()

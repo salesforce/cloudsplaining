@@ -45,10 +45,6 @@ serve-js: install-js
 test-js: install-js
     npm test
 
-[group('test')]
-type-check:
-    uv run ty check
-
 # Run CI's format/lint hooks (ruff-format, ruff-check, just fmt, actionlint); auto-fixes in place.
 [group('test')]
 lint:
@@ -56,7 +52,7 @@ lint:
 
 # Full local gate mirroring CI. Run before every push to avoid format/test failures.
 [group('test')]
-pre-push: lint unit-tests type-check test-js safety-scan
+pre-push: lint unit-tests test-js safety-scan
 
 [group('test')]
 unit-tests:

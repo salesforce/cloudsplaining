@@ -126,9 +126,11 @@ class PolicyDocument:
         actions_missing_resource_constraints = []
         for statement in self.statements:
             if statement.effect == "Allow" and not statement.has_condition:
-                for action in statement.missing_resource_constraints_for_modify_actions(self.exclusions):
-                    if action.lower() not in self.exclusions.exclude_actions:
-                        actions_missing_resource_constraints.append(action)  # noqa: PERF401
+                actions_missing_resource_constraints.extend(
+                    action
+                    for action in statement.missing_resource_constraints_for_modify_actions(self.exclusions)
+                    if action.lower() not in self.exclusions.exclude_actions
+                )
         actions_missing_resource_constraints.sort()
         return actions_missing_resource_constraints
 

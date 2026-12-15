@@ -236,7 +236,7 @@ class StatementDetail:
                 "The provided exclusions is not the Exclusions object type. Please use the Exclusions object."
             )
         actions_missing_resource_constraints = []
-        if len(self.resources) == 1 and self.resources[0] == "*":  # noqa: SIM114
+        if len(self.resources) == 1 and self.resources[0] == "*":  # ruff: ignore[if-with-identical-branches]
             actions_missing_resource_constraints = self.restrictable_actions
         # Fix #390 - if flag_resource_arn_statements is True, then let's treat this as missing resource constraints so we can flag the action anyway.
         elif self.flag_resource_arn_statements:

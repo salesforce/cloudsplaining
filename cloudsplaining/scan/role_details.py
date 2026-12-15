@@ -273,7 +273,7 @@ class RoleDetail:
         for policy in self.attached_managed_policies:
             try:
                 policies[policy.policy_id] = policy.json_large
-            except AttributeError as a_e:  # noqa: PERF203
+            except AttributeError as a_e:  # ruff: ignore[try-except-in-loop]
                 print(a_e)
         return policies
 
@@ -284,7 +284,7 @@ class RoleDetail:
         for policy in self.attached_managed_policies:
             try:
                 policies[policy.policy_id] = policy.policy_name
-            except AttributeError as a_e:  # noqa: PERF203
+            except AttributeError as a_e:  # ruff: ignore[try-except-in-loop]
                 print(a_e)
         return policies
 

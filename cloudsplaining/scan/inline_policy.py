@@ -71,7 +71,7 @@ class InlinePolicy:
         """Determine whether the policy name or policy ID is excluded"""
         return bool(exclusions.is_policy_excluded(self.policy_name) or exclusions.is_policy_excluded(self.policy_id))
 
-    def getFindingLinks(self, findings: list[dict[str, Any]]) -> dict[str, str]:  # noqa: N802
+    def getFindingLinks(self, findings: list[dict[str, Any]]) -> dict[str, str]:  # ruff: ignore[non-lowercase-function-name]
         links = {}
         for finding in findings:
             method = finding["type"]
@@ -81,7 +81,7 @@ class InlinePolicy:
         return links
 
     @property
-    def getAttached(self) -> dict[str, list[Any]]:  # noqa: N802
+    def getAttached(self) -> dict[str, list[Any]]:  # ruff: ignore[non-lowercase-function-name]
         attached: dict[str, list[Any]] = {"roles": [], "groups": [], "users": []}
         for principal_type in ["roles", "groups", "users"]:
             principals = (self.iam_data[principal_type]).keys()

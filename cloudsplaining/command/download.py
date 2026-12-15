@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import logging
-import os
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -42,7 +41,7 @@ logger = logging.getLogger(__name__)
     "-o",
     "--output",
     type=click.Path(exists=True),
-    default=os.getcwd(),  # noqa: PTH109
+    default=str(Path.cwd()),
     help="Path to store the output. Defaults to current directory.",
 )
 @click.option(

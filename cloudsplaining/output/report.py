@@ -75,7 +75,7 @@ class HTMLReport:
             "show_guidance_nav": self.template_config.show_guidance_nav,
             "show_appendices_nav": self.template_config.show_appendices_nav,
         }
-        env = Environment(loader=FileSystemLoader(Path(__file__).parent))  # noqa: S701
+        env = Environment(loader=FileSystemLoader(Path(__file__).parent))  # ruff: ignore[jinja2-autoescape-false]
         template = env.get_template("template.html")
         return template.render(t=template_contents)
 

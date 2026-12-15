@@ -1,4 +1,3 @@
-# ruff: noqa: RUF067
 import logging
 
-logger = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)  # ruff: ignore[non-empty-init-module]

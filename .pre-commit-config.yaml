@@ -5,13 +5,24 @@ repos:
       - id: actionlint-docker
         priority: 1
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.12
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         priority: 1
         files: ^(cloudsplaining/|setup.py)
       - id: ruff-format
         priority: 0
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.4.0
+    hooks:
+      - id: ty
+        priority: 1
+        args: [ "--frozen" ]
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.13.15
+    hooks:
+      - id: uv-audit
+        priority: 1
   - repo: local
     hooks:
       - id: just-fmt
