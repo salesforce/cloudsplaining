@@ -294,7 +294,7 @@ class TestPolicyDocument(unittest.TestCase):
             "Statement": [
                 {
                     "Effect": "Allow",
-                    "Action": "cloudwatch:PutMetricData",
+                    "Action": "cloudwatch:QueryTraces",
                     "Resource": "*",
                     "Condition": {"StringEquals": {"cloudwatch:namespace": "Namespace"}},
                 }
@@ -307,14 +307,14 @@ class TestPolicyDocument(unittest.TestCase):
             "Statement": [
                 {
                     "Effect": "Allow",
-                    "Action": "cloudwatch:PutMetricData",
+                    "Action": "cloudwatch:QueryTraces",
                     "Resource": "*",
                 }
             ],
         }
         policy_document_without_condition = PolicyDocument(test_policy_without_condition)
         self.assertListEqual(
-            policy_document_without_condition.all_allowed_unrestrictable_actions, ["cloudwatch:PutMetricData"]
+            policy_document_without_condition.all_allowed_unrestrictable_actions, ["cloudwatch:QueryTraces"]
         )
 
     def test_actions_without_constraints_deny(self):

@@ -1,4 +1,4 @@
-from jira import JIRA  # ty: ignore[unresolved-import]
+from jira import JIRA  # ty: ignore[import-not-found]
 import click
 import getpass
 
