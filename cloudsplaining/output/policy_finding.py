@@ -98,12 +98,20 @@ class PolicyFinding:
         return self.policy_document.allows_privilege_escalation
 
     @property
+    def _data_exfiltration_candidates(self) -> list[str]:
+        """Built-in data exfiltration actions plus any user supplied include-actions"""
+        builtin = list(READ_ONLY_DATA_EXFILTRATION_ACTIONS)
+        known = {a.lower() for a in builtin}
+        extra = [a for a in self.exclusions.include_actions if a.lower() not in known]
+        return builtin + extra
+
+    @property
     def data_exfiltration(self) -> list[str]:
         """Returns data exfiltration actions in the policy, if present"""
         return [
             action
             for action in self.policy_document.allows_specific_actions_without_constraints(
-                READ_ONLY_DATA_EXFILTRATION_ACTIONS
+                self._data_exfiltration_candidates
             )
             if action.lower() not in self.exclusions.exclude_actions
         ]
