@@ -242,3 +242,15 @@ class TestPolicyFinding(unittest.TestCase):
         }
         # print(json.dumps(results, indent=4))
         self.assertDictEqual(results, expected_results)
+
+    def test_include_actions_extends_data_exfiltration(self):
+        test_policy = {
+            "Version": "2012-10-17",
+            "Statement": [{"Effect": "Allow", "Action": ["s3:ListBucket"], "Resource": "*"}],
+        }
+        policy_document = PolicyDocument(test_policy)
+        default_finding = PolicyFinding(policy_document, Exclusions({}))
+        self.assertListEqual(default_finding.data_exfiltration, [])
+        exclusions = Exclusions({"include-actions": ["s3:ListBucket"]})
+        finding = PolicyFinding(policy_document, exclusions)
+        self.assertListEqual(finding.data_exfiltration, ["s3:ListBucket"])
